@@ -31,7 +31,6 @@ return new class extends Migration
             $table->timestamps();
 
             $table->timestamp('email_verified_at')->nullable();
-            // $table->dateTime('email_verified_at')->nullable();
 
             $table->dateTime('banned_at')->nullable();
             $table->dateTime('suspended_at')->nullable();
@@ -57,17 +56,17 @@ return new class extends Migration
 
             // Matrix
 
-            $table->string('matrix')->default('');
+            $table->json('matrix')->nullable()->default(new Expression('(JSON_OBJECT())'));
             $table->bigInteger('x')->nullable();
             $table->bigInteger('y')->nullable();
             $table->bigInteger('z')->nullable();
-            $table->decimal('r', 65, 10)->nullable()->default(null);
-            $table->decimal('theta', 10, 6)->nullable()->default(null);
-            $table->decimal('rho', 10, 6)->nullable()->default(null);
-            $table->decimal('phi', 10, 6)->nullable()->default(null);
-            $table->decimal('elevation', 65, 10)->nullable()->default(null);
-            $table->decimal('latitude', 8, 6)->nullable()->default(null);
-            $table->decimal('longitude', 9, 6)->nullable()->default(null);
+            $table->decimal('r', 65, 10)->nullable();
+            $table->decimal('theta', 10, 6)->nullable();
+            $table->decimal('rho', 10, 6)->nullable();
+            $table->decimal('phi', 10, 6)->nullable();
+            $table->decimal('elevation', 65, 10)->nullable();
+            $table->decimal('latitude', 8, 6)->nullable();
+            $table->decimal('longitude', 9, 6)->nullable();
 
             // Flags
 
